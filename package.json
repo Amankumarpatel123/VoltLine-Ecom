@@ -1,0 +1,29 @@
+{
+  "name": "microfrontend-poc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "React micro-frontend POC (Module Federation) — host + product + cart with shared cart state",
+  "workspaces": [
+    "host",
+    "product",
+    "cart"
+  ],
+  "scripts": {
+    "start": "concurrently -k -n host,product,cart -c blue,green,magenta \"npm:start:product\" \"npm:start:cart\" \"npm:start:host\"",
+    "start:host": "npm start --workspace host",
+    "start:product": "npm start --workspace product",
+    "start:cart": "npm start --workspace cart",
+    "build": "npm run build --workspace product && npm run build --workspace cart && npm run build --workspace host",
+    "serve": "concurrently -k -n host,product,cart -c blue,green,magenta \"npm:serve:product\" \"npm:serve:cart\" \"npm:serve:host\"",
+    "serve:host": "npm run serve --workspace host",
+    "serve:product": "npm run serve --workspace product",
+    "serve:cart": "npm run serve --workspace cart",
+    "clean": "rm -rf host/dist product/dist cart/dist node_modules host/node_modules product/node_modules cart/node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

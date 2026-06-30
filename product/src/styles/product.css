@@ -1,0 +1,133 @@
+/* Re-declare tokens so the product MFE also looks right when run standalone. */
+:root {
+  --bg: #0b0e1a;
+  --surface: #141a2e;
+  --surface-2: #1b2238;
+  --border: #283150;
+  --text: #eaeefb;
+  --muted: #8b93b4;
+  --accent: #5b8cff;
+  --price: #ffc368;
+  --radius: 14px;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.p-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+.p-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--border));
+  box-shadow: 0 14px 40px -18px var(--card-accent);
+}
+
+.p-thumb {
+  position: relative;
+  height: 132px;
+  background: radial-gradient(
+      120% 120% at 20% 0%,
+      color-mix(in srgb, var(--card-accent) 26%, transparent),
+      transparent 60%
+    ),
+    var(--surface-2);
+  display: grid;
+  place-items: center;
+}
+.p-thumb-glyph {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--card-accent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--card-accent) 70%, transparent);
+  opacity: 0.92;
+}
+.p-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #08101f;
+  background: var(--card-accent);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.p-body {
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.p-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.p-blurb {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin: 0 0 12px;
+}
+
+.p-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.p-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--price);
+}
+
+.p-add {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  color: #08101f;
+  background: var(--card-accent);
+  border: none;
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.06s;
+}
+.p-add:hover {
+  filter: brightness(1.08);
+}
+.p-add:active {
+  transform: translateY(1px);
+}
+.p-add.is-added {
+  background: #2bd9b0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-card,
+  .p-add {
+    transition: none;
+  }
+}

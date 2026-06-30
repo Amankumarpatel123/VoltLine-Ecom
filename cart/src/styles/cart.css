@@ -1,0 +1,185 @@
+:root {
+  --bg: #0b0e1a;
+  --surface: #141a2e;
+  --surface-2: #1b2238;
+  --border: #283150;
+  --text: #eaeefb;
+  --muted: #8b93b4;
+  --accent: #5b8cff;
+  --price: #ffc368;
+  --danger: #ff6b6b;
+  --radius: 14px;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+.c-root {
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+.c-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.c-item {
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.c-swatch {
+  width: 8px;
+  height: 38px;
+  border-radius: 4px;
+}
+.c-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 0 2px;
+}
+.c-unit {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.c-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.c-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.c-step {
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.c-step:hover {
+  background: var(--accent);
+  color: #08101f;
+}
+.c-qval {
+  min-width: 26px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.c-remove {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+.c-remove:hover {
+  color: var(--danger);
+}
+
+.c-summary {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.c-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+.c-muted {
+  color: var(--muted);
+}
+.c-total {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 2px;
+}
+.c-total span:last-child {
+  color: var(--price);
+}
+
+.c-checkout {
+  margin-top: 16px;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: #08101f;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.c-checkout:hover {
+  filter: brightness(1.08);
+}
+.c-clear {
+  margin-top: 8px;
+  width: 100%;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.c-clear:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Empty state */
+.c-empty {
+  text-align: center;
+  padding: 28px 12px;
+  font-family: var(--font-body);
+  color: var(--muted);
+}
+.c-empty-mark {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px dashed var(--border);
+  margin-bottom: 12px;
+}
+.c-empty-title {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.c-empty-sub {
+  font-size: 12.5px;
+  margin: 0;
+}
