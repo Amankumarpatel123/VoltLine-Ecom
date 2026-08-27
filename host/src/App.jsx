@@ -6,6 +6,7 @@ import { useCartStore, selectCount } from "./store/cartStore";
 // Remotes are loaded lazily — their JS isn't fetched until React renders them.
 const ProductApp = lazy(() => import("product/ProductApp"));
 const CartApp = lazy(() => import("cart/CartApp"));
+const PaymentApp = lazy(() => import("payment/PaymentApp"));
 
 export default function App() {
   const [cartOpen, setCartOpen] = useState(true);
@@ -29,6 +30,15 @@ export default function App() {
           <RemoteLoader name="Product catalog">
             <ProductApp />
           </RemoteLoader>
+
+          <section className="payment-panel" aria-label="Payment">
+            <div className="rail-head">
+              <p className="eyebrow">Remote · payment</p>
+            </div>
+            <RemoteLoader name="Payment">
+              <PaymentApp />
+            </RemoteLoader>
+          </section>
         </section>
 
         {cartOpen && (

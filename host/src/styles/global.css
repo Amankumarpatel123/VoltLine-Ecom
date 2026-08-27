@@ -152,6 +152,10 @@ body::before {
   margin-bottom: 26px;
 }
 
+.payment-panel {
+  margin-top: 28px;
+}
+
 .eyebrow {
   font-size: 11px;
   letter-spacing: 0.16em;

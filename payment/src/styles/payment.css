@@ -1,0 +1,326 @@
+:root {
+  --bg: #0b0e1a;
+
+  --surface: #141a2e;
+
+  --surface-2: #1b2238;
+
+  --border: #283150;
+
+  --text: #eaeefb;
+
+  --muted: #8b93b4;
+
+  --accent: #2bd9b0;
+
+  --accent-2: #ffc368;
+
+  --danger: #ff6b6b;
+
+  --radius: 14px;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+.pay-root {
+  color: var(--text);
+
+  font-family: var(--font-body);
+}
+
+.pay-grid {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+
+  gap: 14px;
+}
+
+.pay-panel {
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: 12px;
+
+  padding: 16px;
+}
+
+.pay-kicker {
+  color: var(--accent);
+
+  font-family: var(--font-display);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  margin: 0 0 12px;
+
+  text-transform: uppercase;
+}
+
+.pay-title {
+  font-family: var(--font-display);
+
+  font-size: 22px;
+
+  line-height: 1.1;
+
+  margin: 0 0 8px;
+}
+
+.pay-copy,
+.pay-empty {
+  color: var(--muted);
+
+  font-size: 13px;
+
+  line-height: 1.5;
+
+  margin: 0;
+}
+
+.pay-methods {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+
+  margin-top: 14px;
+
+  margin-bottom: 14px;
+}
+
+.pay-method {
+  background: var(--surface-2);
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  color: var(--text);
+
+  cursor: pointer;
+
+  font-family: var(--font-display);
+
+  font-weight: 700;
+
+  min-height: 38px;
+}
+
+.pay-method.is-active {
+  background: rgba(43, 217, 176, 0.14);
+
+  border-color: var(--accent);
+
+  color: var(--accent);
+}
+
+.pay-field {
+  display: grid;
+
+  gap: 7px;
+
+  margin-bottom: 14px;
+}
+
+.pay-field span {
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.pay-field input {
+  background: #0f1426;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  color: var(--text);
+
+  font: inherit;
+
+  min-height: 40px;
+
+  padding: 0 12px;
+}
+
+.pay-field input::placeholder {
+  color: #69718e;
+}
+
+.pay-card-preview {
+  background: linear-gradient(135deg, #18213a, #102b2d);
+
+  border: 1px solid rgba(43, 217, 176, 0.35);
+
+  border-radius: 12px;
+
+  display: grid;
+
+  gap: 8px;
+
+  min-height: 128px;
+
+  padding: 16px;
+}
+
+.pay-card-preview span,
+.pay-card-preview small {
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.pay-card-preview strong {
+  align-self: end;
+
+  font-family: var(--font-display);
+
+  font-size: 17px;
+}
+
+.pay-summary {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.pay-line {
+  display: flex;
+
+  font-size: 13.5px;
+
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.pay-line.is-muted {
+  color: var(--muted);
+}
+
+.pay-line.is-strong {
+  border-top: 1px solid var(--border);
+
+  color: var(--text);
+
+  font-family: var(--font-display);
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  margin-top: 4px;
+
+  padding-top: 12px;
+}
+
+.pay-line.is-strong span:last-child {
+  color: var(--accent-2);
+}
+
+.pay-primary,
+.pay-secondary {
+  border: none;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-family: var(--font-display);
+
+  font-weight: 700;
+}
+
+.pay-primary {
+  background: var(--accent);
+
+  color: #061615;
+
+  margin-top: 14px;
+
+  min-height: 44px;
+
+  width: 100%;
+}
+
+.pay-primary:disabled {
+  background: var(--border);
+
+  color: var(--muted);
+
+  cursor: not-allowed;
+}
+
+.pay-secondary {
+  background: var(--surface-2);
+
+  border: 1px solid var(--border);
+
+  color: var(--text);
+
+  margin-top: 14px;
+
+  padding: 10px 14px;
+}
+
+.pay-approved {
+  align-items: start;
+
+  background: var(--surface);
+
+  border: 1px solid rgba(43, 217, 176, 0.45);
+
+  border-radius: 12px;
+
+  display: grid;
+
+  grid-template-columns: 44px 1fr;
+
+  padding: 18px;
+}
+
+.pay-approved .pay-secondary {
+  grid-column: 2;
+
+  justify-self: start;
+}
+
+.pay-mark {
+  background: var(--accent);
+
+  border-radius: 12px;
+
+  color: #061615;
+
+  display: grid;
+
+  font-family: var(--font-display);
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  height: 34px;
+
+  place-items: center;
+
+  width: 34px;
+}
+
+@media (max-width: 760px) {
+  .pay-grid {
+    grid-template-columns: 1fr;
+  }
+}

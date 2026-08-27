@@ -6,19 +6,22 @@
   "workspaces": [
     "host",
     "product",
-    "cart"
+    "cart",
+    "payment"
   ],
   "scripts": {
-    "start": "concurrently -k -n host,product,cart -c blue,green,magenta \"npm:start:product\" \"npm:start:cart\" \"npm:start:host\"",
+    "start": "concurrently -k -n product,cart,payment,host -c green,magenta,cyan,blue \"npm:start:product\" \"npm:start:cart\" \"npm:start:payment\" \"npm:start:host\"",
     "start:host": "npm start --workspace host",
     "start:product": "npm start --workspace product",
     "start:cart": "npm start --workspace cart",
-    "build": "npm run build --workspace product && npm run build --workspace cart && npm run build --workspace host",
-    "serve": "concurrently -k -n host,product,cart -c blue,green,magenta \"npm:serve:product\" \"npm:serve:cart\" \"npm:serve:host\"",
+    "start:payment": "npm start --workspace payment",
+    "build": "npm run build --workspace product && npm run build --workspace cart && npm run build --workspace payment && npm run build --workspace host",
+    "serve": "concurrently -k -n product,cart,payment,host -c green,magenta,cyan,blue \"npm:serve:product\" \"npm:serve:cart\" \"npm:serve:payment\" \"npm:serve:host\"",
     "serve:host": "npm run serve --workspace host",
     "serve:product": "npm run serve --workspace product",
     "serve:cart": "npm run serve --workspace cart",
-    "clean": "rm -rf host/dist product/dist cart/dist node_modules host/node_modules product/node_modules cart/node_modules"
+    "serve:payment": "npm run serve --workspace payment",
+    "clean": "rm -rf host/dist product/dist cart/dist payment/dist node_modules host/node_modules product/node_modules cart/node_modules payment/node_modules"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

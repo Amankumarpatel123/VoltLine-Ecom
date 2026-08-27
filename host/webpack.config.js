@@ -5,10 +5,11 @@ const deps = require("./package.json").dependencies;
 
 /**
  * Remote URLs are environment-driven so the same build works in dev, staging,
- * and prod. In CI/CD you inject PRODUCT_URL / CART_URL at build time.
+ * and prod. In CI/CD you inject PRODUCT_URL / CART_URL / PAYMENT_URL at build time.
  */
 const PRODUCT_URL = process.env.PRODUCT_URL || "http://localhost:3001";
 const CART_URL = process.env.CART_URL || "http://localhost:3002";
+const PAYMENT_URL = process.env.PAYMENT_URL || "http://localhost:3003";
 
 module.exports = (_, argv) => {
   const isProd = argv.mode === "production";
@@ -51,6 +52,7 @@ module.exports = (_, argv) => {
         remotes: {
           product: `product@${PRODUCT_URL}/remoteEntry.js`,
           cart: `cart@${CART_URL}/remoteEntry.js`,
+          payment: `payment@${PAYMENT_URL}/remoteEntry.js`,
         },
         // ...and publishes the single source of truth for cart state.
         exposes: {
